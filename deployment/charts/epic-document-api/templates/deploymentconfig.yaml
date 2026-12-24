@@ -79,6 +79,9 @@ spec:
           periodSeconds: 10
           successThreshold: 1
           failureThreshold: 3
+        envFrom:
+          - secretRef:
+              name: epic-s3
         env:
           - name: DATABASE_USERNAME
             valueFrom:
@@ -159,36 +162,6 @@ spec:
               configMapKeyRef:
                 name: {{ .Chart.Name }}
                 key: CONNECT_TIMEOUT
-          - name: S3_ACCESS_KEY_ID
-            valueFrom:
-              configMapKeyRef:
-                name: {{ .Chart.Name }}
-                key: S3_ACCESS_KEY_ID
-          - name: S3_SECRET_ACCESS_KEY
-            valueFrom:
-              configMapKeyRef:
-                name: {{ .Chart.Name }}
-                key: S3_SECRET_ACCESS_KEY
-          - name: S3_HOST
-            valueFrom:
-              configMapKeyRef:
-                name: {{ .Chart.Name }}
-                key: S3_HOST
-          - name: S3_BUCKET
-            valueFrom:
-              configMapKeyRef:
-                name: {{ .Chart.Name }}
-                key: S3_BUCKET
-          - name: S3_REGION
-            valueFrom:
-              configMapKeyRef:
-                name: {{ .Chart.Name }}
-                key: S3_REGION
-          - name: S3_SERVICE
-            valueFrom:
-              configMapKeyRef:
-                name: {{ .Chart.Name }}
-                key: S3_SERVICE
           - name: CORS_ORIGIN
             valueFrom:
               configMapKeyRef:
