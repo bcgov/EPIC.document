@@ -6,14 +6,6 @@ image:
   # Overrides the image tag whose default is the chart appVersion.
   tag: "dev"
 
-aws:
-  key: nr-epic-tst
-  secret: 96EZuuWenFPkApLEhBJsiJ6gAm86Cix4ZFvsK9BN
-  host: nrs.objectstore.gov.bc.ca
-  bucket: dev-epic
-  region: us-east-1
-  service: s3
-
 resources:
   cpu:
     limit: 100m
